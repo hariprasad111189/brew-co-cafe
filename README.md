@@ -2,7 +2,9 @@
 
 A mobile-friendly café ordering demo with a 29-item menu, INR pricing, customer accounts and a private kitchen dashboard. Customers can follow an order from checkout to pickup. The owner can manage availability, prepare orders and see what sells.
 
-**Demo only.** The app does not collect payments or arrange real food preparation.
+**Demo only.** The app does not collect payments, prepare food or dispatch couriers.
+
+**Version note.** The hosted application includes the outlet and member features below. This repository contains an earlier source snapshot. Cloning it gives you the original single-café demo described under [Run locally](#run-locally).
 
 ## Hosted links
 
@@ -13,11 +15,26 @@ A mobile-friendly café ordering demo with a 29-item menu, INR pricing, customer
 | --- | --- |
 | [Customer storefront](https://brew-co-cafe.afe--pplication.workers.dev/) | Browse the menu, customize items and view your orders |
 | [Owner dashboard](https://brew-co-cafe.afe--pplication.workers.dev/owner) | Add products, change prices, select photos and mark items sold out |
+| [Start an outlet](https://brew-co-cafe.afe--pplication.workers.dev/owner#start-outlet) | Register or sign in from the owner workspace and choose a public café name |
+| [My outlet](https://brew-co-cafe.afe--pplication.workers.dev/owner#my-outlet) | Return to your own outlet and find its customer link |
 | [Kitchen](https://brew-co-cafe.afe--pplication.workers.dev/owner#kitchen) | Accept, reject, prepare, cancel or complete tickets |
 | [Analytics](https://brew-co-cafe.afe--pplication.workers.dev/owner#analytics) | Explore completed order value, popular items and feedback |
 | [Table QR](https://brew-co-cafe.afe--pplication.workers.dev/owner#tables) | Preview, print or download QR codes for tables 1–99 |
 
-Cloudflare hosts the deployed app, so it runs without a local terminal. Owner links open a locked workspace. Customer accounts cannot unlock it. Never put an owner key in a URL, issue, screenshot or commit.
+Cloudflare hosts the deployed app, so it runs without a local terminal. The original café requires a separate owner key. Creating an outlet grants access only to that outlet. Never put an owner key in a URL, issue, screenshot or commit.
+
+## Latest hosted features
+
+| Feature | How it works |
+| --- | --- |
+| Independent outlets | Each account can create one outlet. Its menu starts empty. Select **+ Add item** to publish the first product. Each outlet has a customer link, kitchen queue and analytics. The 29-item menu and table QR codes belong to the original café. |
+| Member registration | New customer and outlet accounts require first name, last name, birth date, email and password. The server validates the full date and retains only the month and day for birthday greetings. Existing accounts can still sign in. |
+| Welcome banner | The banner greets members by name, shows a message selected by account and day, and celebrates birthdays. |
+| Settings and alerts | Open **Alerts** on the welcome banner or **My profile → Settings & alerts**. Manage in-app alerts, browser notifications, location options and dark mode. Preferences are local to the browser. |
+| Order notifications | In-app alerts are on by default. Browser notifications require permission. Keep the storefront open and visible for status checks about every 12 seconds. There is no background push service. |
+| Delivery checkout | Choose **Delivery** and enter a sample address. To attach a pin, enable the location option in settings, then select **Use my location** at checkout. Manual entry still works if permission is denied. |
+
+The kitchen can see the delivery address and optional pin while the ticket is active. Completion, rejection or cancellation removes those details from the current order record. Open tickets and earlier backups may retain them. Use fictional details for demos.
 
 ## Customer experience
 
