@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Menu studio · Brew & Co.</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/owner.css"><script defer src="/owner.js"></script>
+</head>
+<body>
+<header><div class="bar wrap"><a href="/" class="brand">Brew & Co.</a><span>Owner workspace</span><button id="lock" hidden>Lock dashboard</button></div></header>
+<main class="wrap">
+<section id="gate">
+<img src="/0.jpg" alt="Cappuccino on a cafe table">
+<form id="unlock" method="post" autocomplete="off">
+<small>PRIVATE ACCESS</small><h1>Menu studio</h1>
+<p>Manage the menu and kitchen queue. Use only your Brew &amp; Co. owner key, never a personal password.</p>
+<label>Owner key<input type="password" id="key" required autocomplete="off" maxlength="128" placeholder="Enter your private key"></label>
+<button class="primary wide">Unlock dashboard</button>
+<p class="error" role="alert"></p>
+<p>Customer accounts cannot unlock the dashboard. The key stays in memory until you lock or leave.</p>
+</form></section>
+<section id="studio" hidden>
+<div class="workspace"><button id="menuTab" class="primary">Menu studio</button><button id="kitchenTab">Kitchen</button><button id="analyticsTab">Analytics</button><button id="tablesTab">Table QR</button></div>
+<section id="analytics" hidden>
+<div class="heading row"><div><small>PERFORMANCE</small><h1>Analytics</h1></div><button id="reloadStats" class="edit">Refresh</button></div>
+<select id="period" aria-label="Reporting period"><option value="1">Today</option><option selected value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+<p>Completed INR orders by date placed · India time · Demo value only, no payments collected</p>
+<div id="report" role="status"></div></section>
+<section id="tables" hidden><div class="heading"><div><small>DINE IN</small><h1>Table QR</h1></div></div>
+<div class="tableTools"><article id="placard"><h2>Brew &amp; Co.</h2><canvas width="450" height="450" id="code" aria-label="Table QR code"></canvas><h2 id="tableTitle"></h2><p>Scan to browse and order</p></article>
+<div><label>Table number (1–99)<input type="number" id="seat" min="1" max="99" required value="1"></label>
+<p id="destination"></p><p id="qrNotice"></p>
+<button id="printQR" class="primary">Print card</button> <button id="saveQR" class="edit">Save PNG</button>
+<p><a id="previewTable" target="_blank" rel="noopener">Preview this table</a></p></div></div></section>
+<section id="kitchen" hidden>
+<div class="row heading"><div><small>ORDER MANAGEMENT</small><h1>Kitchen</h1></div><button class="edit" id="sync">Refresh</button></div>
+<div class="row"><select id="queue" aria-label="Show orders"><option>Active</option><option>Received</option><option>Preparing</option><option>Ready</option><option>Closed</option></select><p id="updated" role="status"></p></div>
+<p id="problem" role="alert" class="error"></p><div id="tickets"></div>
+</section>
+<section id="menuStudio">
+<div class="row heading"><div><small>CATALOGUE</small><h1>Menu studio</h1></div><button class="primary" id="new">+ Add item</button></div>
+<div class="row toolbar"><input type="search" id="query" placeholder="Search menu" aria-label="Search menu"><select id="category" aria-label="Category"></select><select id="filter" aria-label="Availability"><option value="">All availability</option><option value="yes">Available</option><option value="no">Sold out</option></select><button id="refresh">↻ Refresh</button></div>
+<div class="row"><p id="counts"></p><p id="notice" role="status"></p></div>
+<div id="catalog"></div>
+</section>
+</section>
+</main>
+<dialog aria-labelledby="title"><form id="editor" method="dialog">
+<div class="row"><h2 id="title"></h2><button id="close" type="button" aria-label="Close">✕</button></div>
+<div class="photo"><img id="preview" alt=""><label>Menu photo<select name="photo"></select></label></div>
+<label>Item name<input name="itemName" maxlength="60" required></label>
+<label>Description<textarea name="description" maxlength="160" rows="2" required></textarea></label>
+<div class="fields"><label>Category<select name="category"></select></label><label>Price (₹)<input name="price" type="number" inputmode="decimal" min="0.01" max="9999.99" step="0.01" required></label></div>
+<label class="toggle"><input name="soldOut" type="checkbox"> Sold out</label>
+<p id="extras"></p><p role="alert" class="error"></p>
+<div class="row"><button id="cancel" type="button">Cancel</button><button class="primary">Save item</button></div>
+</form></dialog>
+<script src="/tablecodes.js"></script></body></html>
+
+
