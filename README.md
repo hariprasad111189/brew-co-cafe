@@ -4,7 +4,13 @@ A mobile-friendly café ordering demo with a 29-item menu, INR pricing, customer
 
 **Demo only.** The app does not collect payments, prepare food or dispatch couriers.
 
-**Version note.** The hosted application includes the outlet and member features below. This repository contains an earlier source snapshot. Cloning it gives you the original single-café demo described under [Run locally](#run-locally).
+## Which version am I looking at?
+
+| Version | What to expect |
+| --- | --- |
+| [Repository snapshot](#run-locally) | The original single-café demo. The setup, workflow and test commands below apply to this checkout. |
+| [Hosted demo](#hosted-links) | Multiple outlets, guest dine-in, customized orders, scheduling and live tracking. |
+| [Development preview](#development-preview) | New owner operations, feedback, account controls and mobile improvements. These changes have been tested locally. This documentation update does not publish their source or deploy them. |
 
 ## Hosted links
 
@@ -19,7 +25,6 @@ A mobile-friendly café ordering demo with a 29-item menu, INR pricing, customer
 | [My outlet](https://brew-co-cafe.afe--pplication.workers.dev/owner#my-outlet) | Return to your own outlet and find its customer link |
 | [Kitchen](https://brew-co-cafe.afe--pplication.workers.dev/owner#kitchen) | Accept, reject, prepare, cancel or complete tickets |
 | [Analytics](https://brew-co-cafe.afe--pplication.workers.dev/owner#analytics) | Explore completed order value, popular items and feedback |
-| [Table QR](https://brew-co-cafe.afe--pplication.workers.dev/owner#tables) | Preview, print or download QR codes for tables 1–99 |
 
 Cloudflare hosts the deployed app, so it runs without a local terminal. The original café requires a separate owner key. Creating an outlet grants access only to that outlet. Never put an owner key in a URL, issue, screenshot or commit.
 
@@ -27,7 +32,7 @@ Cloudflare hosts the deployed app, so it runs without a local terminal. The orig
 
 | Feature | How it works |
 | --- | --- |
-| Independent outlets | Each account can create one outlet. Its menu starts empty. Select **+ Add item** to publish the first product. Each outlet has a customer link, kitchen queue and analytics. The 29-item menu and table QR codes belong to the original café. |
+| Independent outlets | Each account can create one outlet. Its menu starts empty. Select **+ Add item** to publish the first product. Each outlet has a customer link, kitchen queue and analytics. The original café has 29 items, including nine burgers. |
 | Member registration | New customer and outlet accounts require first name, last name, birth date, email and password. The server validates the full date and retains only the month and day for birthday greetings. Existing accounts can still sign in. |
 | Welcome banner | The banner greets members by name, shows a message selected by account and day, and celebrates birthdays. |
 | Settings and alerts | Open **Alerts** on the welcome banner or **My profile → Settings & alerts**. Manage in-app alerts, browser notifications, location options and dark mode. Preferences are local to the browser. |
@@ -36,21 +41,56 @@ Cloudflare hosts the deployed app, so it runs without a local terminal. The orig
 
 The kitchen can see the delivery address and optional pin while the ticket is active. Completion, rejection or cancellation removes those details from the current order record. Open tickets and earlier backups may retain them. Use fictional details for demos.
 
-## Customer experience
+## Hosted customer experience
 
-- **Browse first.** Search coffees, burgers, bakery items and more without logging in. Save favorites, switch themes or pause the rotating banner.
-- **Build a cart.** Choose available sizes, milk or extras and see the price change. The server checks prices and availability again at checkout.
-- **Sign in to order.** New customers register with email and password and sign in automatically. The guest cart carries over. Returning customers can request a password reset.
-- **Choose pickup or dine-in.** A table QR code preselects the table number. Confirm it before submitting the order.
-- **Track and reorder.** Orders are scoped to the signed-in account. Reorders use current prices. Receipts retain the original prices and currency.
-- **Share feedback.** Each completed order accepts one private review with 1–5 stars and an optional comment. Only the customer and owner can read it.
-- **Use a mobile shortcut.** Supported browsers offer installation. Offline mode shows a reconnect message. Ordering requires a connection.
+- **Browse first.** Search by product, price or category. Try `capuccino`, `veg burger` or `under 150`. Filter by diet or customer rating.
+- **Choose a service.** Guest dine-in requires a name and party size. No table QR or account is required. Takeaway and delivery demo require email sign-in. Registration signs customers in automatically and keeps the cart.
+- **Customize and review the bill.** Choose coffee options or burger extras, add instructions and adjust quantities. Swipe up on the floating cart, undo a removal or save items for later in the same tab. The server validates prices, availability and the existing demo coupon `BREW10`.
+- **Order now or later.** Request a time from 10 minutes to 7 days ahead. Staff manage scheduled orders manually. Customers can cancel before acceptance, track progress, view receipts, report a problem and reorder at current prices.
+- **Rate completed purchases.** Public product ratings show verified averages and counts. Comments stay private. Guest history depends on the original browser and expires after 7 days, or 30 days if selected.
+
+## Development preview
+
+These features are in the newer development workspace only. This section describes how to evaluate them once that source is available.
+
+### Owner workspace
+
+| Area | What to try |
+| --- | --- |
+| Overview | Check completed orders, INR order value, active tickets and average rating for today in India. Review top sellers and recent feedback. |
+| Outlet settings | Display hours and location, pause orders or cap simultaneous tickets. Zero allows unlimited tickets. Hours are informational. Scheduled orders occupy a slot immediately. |
+| Kitchen | Follow estimated due times, identify delayed tickets, print tickets, choose an alert tone and provide rejection reasons. Staff control acceptance, preparation, almost ready, pickup and demo dispatch stages. |
+| Menu studio | Create categories, duplicate products, preview edits, upload photos, set prep times, bulk mark sold out and archive or restore products. Restored products start sold out. |
+| Inventory | Record quantities with units and low-stock thresholds. Staff adjust stock manually. |
+| Team | Account-owned outlets can grant and revoke kitchen or analytics access. Kitchen staff see ticket and delivery details. Analysts see reports and private feedback. Neither role can edit products. |
+| Reports | Export daily totals for today, 7 days or 30 days as CSV. Compare distinct and repeat signed-in customers without exposing account identifiers. |
+| Activity | Inspect the latest 100 menu and operations changes. This rolling history is unsuitable for compliance auditing. |
+
+Upload only photos you have permission to publish. The browser compresses JPEG, PNG and WebP files up to 5 MB. The demo supports ten uploaded photos per outlet. Gallery images remain available.
+
+### Customer experience and privacy
+
+- **Tracking** uses stage-specific animations for receipt printing, acceptance, coffee pouring, burger assembly, steaming food, pickup, demo delivery, completion and cancellation.
+- **Feedback** includes product history, emoji reactions, quick tags, optional taste, packaging and service scores, private owner replies and a 24-hour product feedback edit window.
+- **My profile** brings orders, receipts, favorites, reviews and settings together. Birthday is optional. Customers can clear search history, sign out other sessions and change passwords through recovery. Account deletion requires the current password and retains order records and feedback. Outlet owners must resolve ownership first.
+- **Preferences** include a tab-local display name and sample delivery address. The browser remembers preferred outlet, order type and language. Selecting a language does not translate the interface.
+- **Mobile improvements** include loading placeholders, pull to refresh, sticky categories on taller phones, image zoom, product sharing, recent items, remembered choices, a back-to-top shortcut, password visibility, offline status, reduced motion and higher contrast.
+
+### Offers and Brew Rewards
+
+The owner planning tool previews campaigns, expiration dates and membership tiers. Drafts stay in the current tab. No new discounts, referral payments, spendable points or redemption benefits are active.
+
+### Verification and rollout
+
+All 19 development test suites passed locally using isolated data, browser automation and a simulated Firebase service. Checks included competing orders for one remaining kitchen slot, revoked staff access, photo upload and display, guest checkout, private feedback and mobile layouts. Physical phone testing and live account deletion were outside these checks. The development tests are separate from the [tests bundled here](#tests).
+
+Before rollout, back up both menu tables and verify restoration. The first owner save converts the legacy product array into an object containing products and outlet settings. Older readers cannot load that format. Keep a compatible rollback build. Test recovery if Firebase deletion succeeds but D1 cleanup fails.
 
 ## Run locally
 
 Use **Node.js 24** with built-in SQLite. No package installation, cloud account or production credential is required for the demo.
 
-1. Clone or download this private repository and open a terminal in the folder containing `demo.cjs`.
+1. Clone or download this repository and open a terminal in the folder containing `demo.cjs`.
 2. Check Node and start the temporary server.
 
    ```sh
@@ -65,6 +105,8 @@ Use **Node.js 24** with built-in SQLite. No package installation, cloud account 
 Local recovery and test OTP flows simulate delivery. The hosted app uses email sign-in only.
 
 ## Verify the full workflow locally
+
+The following QR flow exists only in this older checkout.
 
 1. In **Table QR**, select table 7 and choose **Preview this table**. Confirm that the storefront shows table 7.
 2. Add a drink, customize it, register at checkout and confirm the dine-in table. Submit a local demo order.
@@ -84,6 +126,15 @@ The frontend uses HTML, CSS and JavaScript without a build step. Node.js and SQL
 | `/api/owner/menu` | Owner | Catalog changes and availability |
 | `/api/owner/orders` | Owner | Kitchen queue and status changes |
 | `/api/owner/analytics` | Owner | Reports and private feedback |
+
+### Additional endpoints in later versions
+
+| Route | Purpose |
+| --- | --- |
+| `/api/outlets`, `/api/outlet` | Manage the signed-in owner’s outlet and resolve public outlet details |
+| `/api/quote`, `/api/ratings` | Calculate the cart bill and retrieve public product aggregates |
+| `/api/dine-in`, `/api/guest-review` | Place guest orders and access guest tickets using proof of ownership |
+| `/api/auth/other-sessions`, `/api/auth/delete` | Development preview session management and password-confirmed deletion |
 
 ## Tests
 
